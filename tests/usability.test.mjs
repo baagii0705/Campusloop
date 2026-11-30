@@ -39,7 +39,7 @@ test('listing status changes remain owner-scoped and use validated Mongolian cho
 
 test('offer form prevents own offers and rejects invalid amounts before writing',async()=>{
  let captured,writes=0;
- const context={session:{user:{id:'buyer'}},listings:[{id:'l',user_id:'seller',price:5000}],currentListing:()=>({id:'l',user_id:'seller',price:5000}),db:{from:()=>({insert:async row=>{writes++;assert.equal(row.buyer_id,'buyer');return {error:null}}})},SolioUX:{listingForm(...args){captured=args}},toast(){}};
+ const context={bookMetric(){},session:{user:{id:'buyer'}},listings:[{id:'l',user_id:'seller',price:5000}],currentListing:()=>({id:'l',user_id:'seller',price:5000}),db:{from:()=>({insert:async row=>{writes++;assert.equal(row.buyer_id,'buyer');return {error:null}}})},SolioUX:{listingForm(...args){captured=args}},toast(){}};
  const fn=runInNewContext(source('function makeOffer(', 'async function shareListing')+';makeOffer',context);
  fn('l');await assert.rejects(captured[4](new Map([['amount','-2'],['message','']])));assert.equal(writes,0);
  await captured[4](new Map([['amount','4500'],['message','Hello']]));assert.equal(writes,1);

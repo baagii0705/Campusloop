@@ -11,6 +11,10 @@ export function listingQueries(params, offset, limit, activeIDs) {
     { method: 'offset', values: [offset] },
     { method: 'orderDesc', attribute: 'created_at' },
   ];
+  if (params.get('book_day') === '1') filters.push(
+    {method:'greaterThanEqual',attribute:'$createdAt',values:['2026-12-10T16:00:00.000Z']},
+    {method:'lessThan',attribute:'$createdAt',values:['2026-12-11T16:00:00.000Z']}
+  );
   const school = canonicalSchool(params.get('school'));
   if (school) filters.push({ method: 'equal', attribute: 'school', values: schoolValues(school) });
   const category = params.get('category')?.trim().slice(0, 80);

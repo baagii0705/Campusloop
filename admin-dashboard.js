@@ -84,6 +84,26 @@ function updateCounts(){
 function overview(){
  const p=counts(),cards=[['vip','VIP хүсэлт',p.vip,'Зарын VIP хугацааг батална.'],['societies','Клуб, эвент',p.clubs==null?null:p.clubs+p.events,'Мэдээллийг хянаж нийтэлнэ.'],['deals','Хөнгөлөлт',p.deals,'Нөхцөл, хугацааг шалгана.'],['sponsors','Байгууллагын зар',p.sponsors,'Баннер, үнэ, хугацааг тохируулна.']];
  $('adminContent').innerHTML='<div class="adminOverview">'+cards.map(([key,title,n,detail])=>'<button type="button" data-go="'+key+'"><span>'+title+'</span><strong>'+esc(n??'—')+'</strong><small>хүлээгдэж буй</small><p>'+detail+'</p><b>Шалгах →</b></button>').join('')+'</div><div class="adminGuide"><h3>Дарааллаар нь шийдэхэд</h3><ol><li>Хүсэлтийг нээгээд агуулга, холбоос, хугацааг шалга.</li><li>VIP эсвэл сурталчилгааны тохиролцоог хийсэн бол зөвшөөр.</li><li>Нийтэлсэн мэдээллийг тухайн хэсгээс түр зогсоож болно.</li></ol><div class="adminActions"><button type="button" data-go="listings">Заруудыг шалгах</button><button type="button" data-go="reports">Гомдлуудыг харах</button></div></div>';
+ const report=document.createElement('details');
+ report.innerHTML='<summary>ШУТИС · Номын өдрийн үр дүн</summary><p role="status"></p>';
+ $('adminContent').append(report);
+ report.ontoggle=async()=>{
+  if(!report.open)return;
+  const output=report.querySelector('p');output.textContent='Ачаалж байна…';
+  try{
+   const data=await api('book-metrics');
+   const percent=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+   const lines=['12/4 · Харьцуулах өдөр','12/11 · Номын өдөр'].map((label,i)=>{
+    const row=data.cohorts.find(x=>x.period===(i?'campaign':'baseline'));
+    return label+' · Анх ном зарсан: '+(row?.first_sellers||0)+' · 24 цагт санал авсан: '+(row?.contacted||0)+'/'+(row?.listings||0)+' ('+percent(row?.contacted,row?.listings)+')';
+   });
+   for(const pickup of [0,1]){
+    const row=data.items.find(x=>x.pickup===pickup);
+    lines.push((pickup?'Авах газартай':'Авах газаргүй')+' · 12/11–17 · 100 үзэлтэд санал: '+(row?.listing_sessions?(100*row.offer_sessions/row.listing_sessions).toFixed(1):'—')+' · Үзэлт: '+(row?.listing_sessions||0));
+   }
+   output.style.whiteSpace='pre-line';output.textContent=lines.join('\n');
+  }catch(e){output.textContent=e.message}
+ };
  message('Сүүлд шинэчилсэн: '+date(state.summary?.updated_at));$('adminMore').hidden=true;
 }
 const actionButton=(action,key,label,danger=false)=>'<button type="button" data-action="'+action+'" data-key="'+esc(key)+'"'+(danger?' class="adminDanger"':'')+'>'+label+'</button>';
