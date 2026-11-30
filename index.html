@@ -408,7 +408,22 @@ async function submitCommunity(event){event.preventDefault();if(!session){requir
 async function deleteSocial(table,id){if(!session||!confirm('Энэ нийтлэлийг устгах уу?'))return;const {error}=await db.from(table).delete().eq('id',id).eq('user_id',session.user.id);if(error){alert('Устгаж чадсангүй: '+error.message);return}if(table==='campus_posts')await loadCommunityPosts();else await loadWantedPosts()}
 function openSchoolMarket(name){openSolioMarket(false,SolioSchools.canonicalSchool(name)||SolioSchools.ALL_SCHOOLS)}
 /* Original Solio campus marks: not affiliated with or copied from university logos. */
-function solioCampusMark(name){const initials=({'МУИС':'МУ','ШУТИС':'ШУ','АШУҮИС':'АШ','МУБИС':'МБ','СЭЗИС':'СЭ','ХААИС':'ХА','Төмөр замын дээд сургууль':'ТЗ'})[name]||name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('mn-MN');let hash=0;for(const ch of name)hash=(hash*31+ch.charCodeAt(0))>>>0;const palettes=[['#5D32A5','#B894F2'],['#176F81','#79CFD4'],['#AD4D6B','#F2A8B9'],['#295C9B','#93C5F4'],['#82601F','#E5C37C'],['#426D51','#9AD3A4'],['#7A438B','#D6A4E5'],['#A34E36','#F0AE8E']];const [dark,light]=palettes[hash%palettes.length];const shape=hash%3;const decoration=shape===0?'<circle cx="42" cy="18" r="15" fill="'+light+'" opacity=".35"/>':shape===1?'<path d="M33 4 60 27 37 54 10 30Z" fill="'+light+'" opacity=".3"/>':'<path d="M4 39 37 5 61 39 37 61Z" fill="'+light+'" opacity=".3"/>';return '<svg class="solioCampusLogo" viewBox="0 0 64 64" role="img" aria-label="'+escapeHTML(name)+' сургуулийн Solio тэмдэг"><rect width="64" height="64" rx="17" fill="'+dark+'"/>'+decoration+'<circle cx="32" cy="32" r="23" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-size="'+(initials.length>2?'15':'20')+'" font-weight="800" fill="#fff" font-family="system-ui, sans-serif">'+escapeHTML(initials)+'</text></svg>'}
+const schoolLogos = new Map([
+  ['МУИС','num'],
+  ['ШУТИС','must'],
+  ['АШУҮИС','mnums'],
+  ['МУБИС','msue'],
+  ['СЭЗИС','ufe'],
+  ['ХААИС','muls'],
+  ['Төмөр замын дээд сургууль','rail'],
+  ['Монгол Улсын Консерватори','conserv'],
+  ['СУИС','suis'],
+  ['ХИС','khovd'],
+]);
+function solioCampusMark(name){
+ const logo=schoolLogos.get(name);
+ if(logo)return '<img class="solioCampusLogo schoolLogoImage" src="/school-logos/'+logo+'.webp" width="44" height="44" alt="" loading="lazy" decoding="async">';
+ const initials=({'МУИС':'МУ','ШУТИС':'ШУ','АШУҮИС':'АШ','МУБИС':'МБ','СЭЗИС':'СЭ','ХААИС':'ХА','Төмөр замын дээд сургууль':'ТЗ'})[name]||name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('mn-MN');let hash=0;for(const ch of name)hash=(hash*31+ch.charCodeAt(0))>>>0;const palettes=[['#5D32A5','#B894F2'],['#176F81','#79CFD4'],['#AD4D6B','#F2A8B9'],['#295C9B','#93C5F4'],['#82601F','#E5C37C'],['#426D51','#9AD3A4'],['#7A438B','#D6A4E5'],['#A34E36','#F0AE8E']];const [dark,light]=palettes[hash%palettes.length];const shape=hash%3;const decoration=shape===0?'<circle cx="42" cy="18" r="15" fill="'+light+'" opacity=".35"/>':shape===1?'<path d="M33 4 60 27 37 54 10 30Z" fill="'+light+'" opacity=".3"/>':'<path d="M4 39 37 5 61 39 37 61Z" fill="'+light+'" opacity=".3"/>';return '<svg class="solioCampusLogo" viewBox="0 0 64 64" role="img" aria-label="'+escapeHTML(name)+' сургуулийн Solio тэмдэг"><rect width="64" height="64" rx="17" fill="'+dark+'"/>'+decoration+'<circle cx="32" cy="32" r="23" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-size="'+(initials.length>2?'15':'20')+'" font-weight="800" fill="#fff" font-family="system-ui, sans-serif">'+escapeHTML(initials)+'</text></svg>'}
 function renderSchoolHub(){
  const grid=document.getElementById('schoolHubGrid');
  const names=SolioSchools.matchSchoolNames(document.getElementById('schoolHubSearch').value);

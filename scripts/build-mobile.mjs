@@ -61,6 +61,7 @@ await writeFile(resolve(dist, 'study/index.html'), studyPage
   .replace('/study/catalog/data/guide.json', studyDataPath));
 for(const file of ['manifest.webmanifest','solio-icon.svg'])await copyFile(resolve(root,file),resolve(dist,file));
 // Share links and printable QR artwork work independently of the marketplace bundle.
+await cp(resolve(root,'school-logos'),resolve(dist,'school-logos'),{recursive:true});
 await mkdir(resolve(dist,'partner-assets'),{recursive:true});
 await writeFile(resolve(dist,'partners.html'),partnerLanding());
 await writeFile(resolve(dist,'partner-assets/deals-qr.svg'),qrSvg(SITE_ORIGIN+'/#deals'));
