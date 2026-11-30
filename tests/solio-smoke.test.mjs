@@ -347,7 +347,7 @@ test('The weekly timetable opens by default and community keeps its own route',a
   const visit=async (hash,pathname='/')=>{
     const visible=[],load=[];
     runInNewContext(source+';restoreSolioPage()',{
-      location:{hash,pathname},clearTimeout(){},solioMarketRenderTimer:null,solioSearchRenderTimer:null,school:'',savedOnly:false,
+      isBookDay:()=>hash==='#must-book-day',bookDayEnd:Infinity,location:{hash,pathname},clearTimeout(){},solioMarketRenderTimer:null,solioSearchRenderTimer:null,school:'',savedOnly:false,
       SolioSchools:{schoolFromPath:path=>path==='/schools/num'?'МУИС':''},selectedHomeSchool:()=> 'ШУТИС',
       showStudentHome:()=>load.push('student-home'),showSchoolPage:name=>visible.push(name),document:{body:{classList:{add(){}}},getElementById(){return {hidden:true}}},
       window:{addEventListener(){}},leaveSolioCommunity(){},leaveSolioSearch(){},leaveMobileSchools(){},

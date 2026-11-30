@@ -38,6 +38,7 @@ new MutationObserver(decorate).observe($('cards'),{childList:true});setInterval(
 window.SolioVIP={
  decorate,isActive,statusFor,refreshMine,
  refresh:async()=>{const data=await api();active=new Map(data.items.map(x=>[x.listing_id,x.expires_at]));decorate();render?.()},
+ claimBook:id=>api({action:'book-day',id}),
  submitRequest:id=>api({action:'request',id}),
  request(id){requireSolioAccount(()=>{SolioUX.listingForm(id,'Зараа VIP болгох','<p>Зар чинь жагсаалтад онцлох хүрээ, VIP тэмдэгтэй харагдана. Админ хүсэлтийг хянаж, хугацааг баталсны дараа идэвхжинэ.</p><p>Энэ хүсэлт төлбөр автоматаар авахгүй.</p>','VIP хүсэлт илгээх',async()=>{await api({action:'request',id});await refreshMine();toast('VIP хүсэлт илгээгдлээ. Админ хянаж батална.')})},'VIP зарын хүсэлт')},
  onActiveLoaded:()=>{}
