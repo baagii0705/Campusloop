@@ -115,3 +115,12 @@ document permissions to check publication. The existing profile inbox displays
 saved-search matches, and the database keeps one record per user and listing.
 The open app checks for matches every minute and on returning to the tab.
 The inbox also catches up with public listings when a publish request was missed.
+
+
+## Smart listing search and moderation
+
+Marketplace and global listing search now recognize selected Mongolian/Latin/English product and school aliases, natural-language maximum prices (e.g. `laptop 500k доош`, `ном үнэгүй`), and rank title matches within loaded pages. The API and direct Appwrite SDK fallback apply the same filters. Existing VIP ordering and explicit price sorts remain intact. This is rule-based search, not vector/embedding search; saved search alerts retain their existing matching behavior.
+
+Listing creation warns about selected risky text patterns. The admin listing screen shows these signals and has an AI review button. Review is advisory and never automatically deletes or blocks listings; client-side warnings are not an enforcement boundary. The endpoint verifies the existing Appwrite admin label and only reads a public listing by ID. Configure `NVIDIA_API_KEY` as a Cloudflare Pages server-side secret and `NVIDIA_MODEL` as the model identifier enabled for your NVIDIA API account. The model receives only selected listing text fields with basic contact/link redaction; redact is best-effort, not a guarantee of removing all personal information. Confirm provider data handling and update the marketplace privacy notice before enabling the external API. No key/model or a provider error uses clearly labelled local rules. Do not add secrets to Git or client HTML. Monitor provider quota; AI is only invoked when an authenticated admin clicks review.
+
+Run `node --test tests/smart-listings.test.mjs` and `npm run validate` before deployment. Verify Appwrite price and contains queries and admin JWT authorization in a preview deployment.
