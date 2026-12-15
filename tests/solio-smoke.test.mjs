@@ -1,3 +1,4 @@
+import * as SolioSchools from '../schools-data.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -214,10 +215,10 @@ test('quick-post validates before uploading and saves multiple images in order',
     from:()=>({insert:async obj=>{inserted=obj;return {error:writeError}}})
   };
   let nextId=0;
-  const make=new Function('document','session','listings','Appwrite','db','toast','closeModal','loadListings','localStorage',
+  const make=new Function('document','session','listings','Appwrite','db','toast','closeModal','loadListings','localStorage','SolioSchools',
     inlineScript.slice(start,end).replace("await import('/image-upload.mjs')","({optimizeListingImage:async file=>file,uploadListingImageWithCard:async(bucket,path,file)=>{const result=await bucket.upload(path,file);if(result.error)throw result.error;return [path];}})")+';return saveListing');
   const post=make(doc,{user:{id:'user-1'}},[],{ID:{unique:()=>String(++nextId)}},
-    db,()=>{},()=>{closed++},async()=>{refreshed++},{setItem(){}});
+    db,()=>{},()=>{closed++},async()=>{refreshed++},{setItem(){}},SolioSchools);
   fields.newTitle.value='No';
   await post();
   assert.equal(uploads,0,'invalid title must not start upload');
