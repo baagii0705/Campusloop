@@ -1,5 +1,5 @@
 // Public, read-only Cloudflare Pages proxy. Appwrite controls document visibility.
-import { canonicalSchool, schoolValues, searchTerms } from '../../../schools-data.js';
+import { canonicalSchool, schoolValues, listingSearchPlan } from '../../../schools-data.js';
 
 const PROJECT = '6ae367b80007a4d31918';
 const ALLOWED = new Set(['listings', 'sponsored_ads']);
@@ -19,11 +19,13 @@ export function listingQueries(params, offset, limit, activeIDs) {
   if (school) filters.push({ method: 'equal', attribute: 'school', values: schoolValues(school) });
   const category = params.get('category')?.trim().slice(0, 80);
   if (category) filters.push({ method: 'equal', attribute: 'category', values: [category] });
-  for (const term of searchTerms(params.get('q'))) {
-    filters.push({ method: 'or', values: ['title', 'description', 'school', 'category'].map(attribute => ({
+  const plan = listingSearchPlan(params.get('q'));
+  for (const group of plan.groups) {
+    filters.push({ method: 'or', values: ['title', 'description', 'school', 'category'].flatMap(attribute => group.map(term => ({
       method: 'contains', attribute, values: [term],
-    })) });
+    }))) });
   }
+  if (plan.maxPrice !== null) filters.push({method:'lessThanEqual',attribute:'price',values:[plan.maxPrice]});
   if (params.get('filter') === 'free') filters.push({ method: 'equal', attribute: 'price', values: [0] });
   if (activeIDs?.length) filters.push({ method: 'equal', attribute: '$id', values: activeIDs });
   return filters;

@@ -1,5 +1,6 @@
 import {adminItems,adminStatus,filterAdminItems} from './admin-model.js';
 import {SPONSOR_RATES} from './sponsor-pricing.js';
+import {listingRisk} from './schools-data.js';
 
 // Loaded only when an administrator opens the dashboard.
 (()=>{
@@ -115,7 +116,7 @@ function row(item){
   body=paragraph('Илгээсэн:',date(item.requested_at))+paragraph('Дуусах:',item.expires_at?date(item.expires_at):'')+paragraph('Зарын дугаар:',item.listing_id);
   actions=actionButton('view',key,'Зар харах');if(status==='pending')actions+=actionButton('approve',key,'VIP болгох')+actionButton('reject',key,'Татгалзах');if(status==='active')actions+=actionButton('stop',key,'VIP зогсоох',true);
  }else if(tab==='listings'){
-  body=paragraph('Үнэ:',money(item.price))+paragraph('Сургууль:',item.school)+paragraph('Оруулсан:',date(item.created_at));actions=actionButton('view',key,'Зар харах')+actionButton('delete',key,'Устгах',true);
+  body=paragraph('Үнэ:',money(item.price))+paragraph('Сургууль:',item.school)+paragraph('Оруулсан:',date(item.created_at))+paragraph('Эрсдэлийн дохио:',listingRisk(item).join(' · '))+'<p data-ai-result role="status"></p>';actions=actionButton('view',key,'Зар харах')+actionButton('ai-review',key,'AI шалгах')+actionButton('delete',key,'Устгах',true);
  }else if(tab==='reports'){
   body=paragraph('Зарын дугаар:',item.listing_id)+paragraph('Ирсэн:',date(item.created_at));actions=actionButton('view',key,'Зар шалгах');
  }else if(tab==='societies'){
@@ -151,6 +152,13 @@ async function handleContent(e){
  if(e.target.closest('[data-new-sponsor]')){openAction('create',{});return}
  const b=e.target.closest('[data-action]');if(!b||!isCampusAdmin())return;
  const item=adminItems(state.tab,state.data[state.tab]).find(x=>itemKey(x)===b.dataset.key);if(!item)return;
+ if(b.dataset.action==='ai-review'&&state.tab==='listings'){
+  const epoch=state.epoch,owner=state.owner,out=b.closest('.adminCard').querySelector('[data-ai-result]');
+  b.disabled=true;out.textContent='Шалгаж байна…';
+  try{const result=await api('admin/listing-review',{id:item.id});if(valid(epoch,owner)&&out.isConnected)out.textContent=(result.source==='nvidia'?'NVIDIA AI: ':'Дүрмийн шалгалт: ')+(result.reasons.join(' · ')||'Тодорхой эрсдэлийн дохио илрээгүй')+'. Эцсийн шийдвэрийг админ гаргана.'}
+  catch(error){if(valid(epoch,owner)&&out.isConnected)out.textContent=error.message}
+  finally{b.disabled=false}return;
+ }
  if(b.dataset.action==='view'){
   const epoch=state.epoch,owner=state.owner;b.disabled=true;try{const id=item.listing_id||item.id;let listing=listings.find(x=>x.id===id);if(!listing){const r=await db.from('listings').select('*').eq('id',id).maybeSingle();if(r.error||!r.data)throw Error('Зар олдсонгүй. Устгасан эсвэл нийтэд харагдахгүй болсон байж болно.');listing=r.data;if(!valid(epoch,owner))return;listings.push(listing)}if(!valid(epoch,owner))return;close();openListing(id)}catch(error){message(error.message,true)}finally{b.disabled=false}return;
  }

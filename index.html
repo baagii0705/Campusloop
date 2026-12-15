@@ -123,7 +123,7 @@
   </div>
   <div id="marketListings">
   <form class="boardFind" role="search" onsubmit="event.preventDefault();scheduleSolioMarketRender(0);document.getElementById('search').blur()">
-    <label class="boardSearch"><svg class="boardIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#board-search"></use></svg><input id="search" type="search" aria-label="Зар хайх" placeholder="Зар хайх…" autocomplete="off" enterkeyhint="search" oninput="scheduleSolioMarketRender()"></label>
+    <label class="boardSearch"><svg class="boardIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#board-search"></use></svg><input id="search" type="search" aria-label="Зар хайх" placeholder="Жишээ: laptop 500k доош…" autocomplete="off" enterkeyhint="search" oninput="scheduleSolioMarketRender()"></label>
     <button type="submit" class="boardSearchSubmit">Хайх</button>
   </form>
   <nav class="marketDestinations" aria-label="Зарын төрлүүд"><a href="#market" onclick="goDesktopListings();return false" aria-current="page">Зар үзэх</a><a href="#wanted" onclick="openSolioWanted();return false">Хайж байна</a></nav>
@@ -469,12 +469,12 @@ function render(){
   syncSchoolControls();
   document.getElementById('marketCategory').value=category;
   const q=document.getElementById('search').value.trim().slice(0,120);
-  const terms=SolioSchools.searchTerms(q);
+  const plan=SolioSchools.listingSearchPlan(q);
   const filter=document.getElementById('solioListingFilter')?.value||'all';
   let visible=listings.filter(x=>{
     if(school!==SolioSchools.ALL_SCHOOLS&&SolioSchools.canonicalSchool(x.school)!==school)return false;
     if(category!=='Бүх ангилал'&&x.category!==category)return false;
-    if(terms.length){const text=SolioSchools.searchableListing(x);if(!terms.every(term=>text.includes(term)))return false;}
+    if(!SolioSchools.matchesListingPlan(x,plan))return false;
     if(filter==='free'&&Number(x.price)!==0)return false;
     if(filter==='available'&&(x.status||'available')!=='available')return false;
     if(onlyMine&&x.user_id!==session?.user?.id)return false;
@@ -488,6 +488,7 @@ function render(){
     if(vipX!==vipY)return vipY-vipX;
     if(sort==='low')return Number(x.price)-Number(y.price);
     if(sort==='high')return Number(y.price)-Number(x.price);
+    if(q){const rank=SolioSchools.listingRelevance(y,plan)-SolioSchools.listingRelevance(x,plan);if(rank)return rank;}
     return String(y.created_at||'').localeCompare(String(x.created_at||''));
   };
   visible.sort(sortListings);
@@ -781,9 +782,11 @@ async function loadListings(reset=true){
    if(params.has('school'))queries.push(Appwrite.Query.equal('school',SolioSchools.schoolValues(params.get('school'))));
    if(params.has('category'))queries.push(Appwrite.Query.equal('category',params.get('category')));
    if(params.has('filter'))queries.push(Appwrite.Query.equal('price',0));
-   for(const term of SolioSchools.searchTerms(params.get('q'))){
-    queries.push(Appwrite.Query.or(['title','description','school','category'].map(attribute=>Appwrite.Query.contains(attribute,term))));
+   const plan=SolioSchools.listingSearchPlan(params.get('q'));
+   for(const group of plan.groups){
+    queries.push(Appwrite.Query.or(['title','description','school','category'].flatMap(attribute=>group.map(term=>Appwrite.Query.contains(attribute,term)))));
    }
+   if(plan.maxPrice!==null)queries.push(Appwrite.Query.lessThanEqual('price',plan.maxPrice));
    const result=await appwriteDatabases.listDocuments(APPWRITE_CONFIG.databaseId,'listings',queries);
    data=result.documents;
   }
@@ -1009,6 +1012,8 @@ async function saveListing(id){
   if(files.some(file=>file.size>5242880||!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type))){
     fail("Зураг бүр 5 MB-аас бага JPG, PNG, WebP эсвэл GIF байх ёстой.",document.getElementById("newImageFile"));return;
   }
+  const risks=SolioSchools.listingRisk({title,description});
+  if(risks.length&&!confirm('Зарын агуулгыг нягтлаарай: '+risks.join(', ')+'. Зөв мэдээлэл мөн бол үргэлжлүүлнэ үү.'))return;
   const previous=id?currentListing(id):null;
   const obj={user_id:session.user.id,title,price,school,category,description,
     created_at:previous?.created_at||new Date().toISOString()};
@@ -1215,8 +1220,8 @@ function renderSolioGlobalSearch(){
   const matchingSchools=SolioSchools.matchSchoolNames(q).slice(0,q?20:6);
   const schoolsRoot=document.getElementById('solioSearchSchools');
   schoolsRoot.innerHTML=matchingSchools.map(n=>'<button type="button" data-school-search="'+escapeHTML(n)+'">'+solioCampusMark(n)+'<span>'+escapeHTML(n)+'</span></button>').join('')||'<p>Тохирох сургууль алга.</p>';
-  const terms=SolioSchools.searchTerms(q);
-  const matches=listings.filter(x=>{const text=SolioSchools.searchableListing(x);return terms.every(term=>text.includes(term))});
+  const plan=SolioSchools.listingSearchPlan(q);
+  const matches=listings.filter(x=>SolioSchools.matchesListingPlan(x,plan)).sort((x,y)=>SolioSchools.listingRelevance(y,plan)-SolioSchools.listingRelevance(x,plan));
   const listRoot=document.getElementById('solioSearchListings');
   listRoot.innerHTML=matches.map(x=>'<button type="button" data-listing-search="'+escapeHTML(x.id)+'" aria-label="'+escapeHTML(x.title||'Нэргүй зар')+' дэлгэрэнгүй">'
     +'<span class="solioSearchResultImage">'+boardIcon('image')+solioCoverImage(x,'boardSearchPhoto')+'</span>'
