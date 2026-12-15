@@ -9,8 +9,12 @@ export function listingQueries(params, offset, limit, activeIDs) {
   const filters = [
     { method: 'limit', values: [limit] },
     { method: 'offset', values: [offset] },
-    { method: 'orderDesc', attribute: 'created_at' },
   ];
+  const sort = params.get('sort');
+  if (sort === 'low' || sort === 'high') {
+    filters.push({ method: sort === 'low' ? 'orderAsc' : 'orderDesc', attribute: 'price' });
+  }
+  filters.push({ method: 'orderDesc', attribute: 'created_at' });
   if (params.get('book_day') === '1') filters.push(
     {method:'greaterThanEqual',attribute:'$createdAt',values:['2026-12-10T16:00:00.000Z']},
     {method:'lessThan',attribute:'$createdAt',values:['2026-12-11T16:00:00.000Z']}
@@ -25,6 +29,11 @@ export function listingQueries(params, offset, limit, activeIDs) {
     })) });
   }
   if (params.get('filter') === 'free') filters.push({ method: 'equal', attribute: 'price', values: [0] });
+  // Older listings without a status are still available.
+  if (params.get('filter') === 'available') filters.push({ method: 'or', values: [
+    { method: 'equal', attribute: 'status', values: ['available'] },
+    { method: 'isNull', attribute: 'status' },
+  ] });
   if (activeIDs?.length) filters.push({ method: 'equal', attribute: '$id', values: activeIDs });
   return filters;
 }

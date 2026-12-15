@@ -76,7 +76,7 @@
         </section>
       </div>
 </section>
-<section id="solioSearchPage" class="solioSearchPage" hidden aria-label="Solio хайлт"><div class="solioSearchHead"><h1>Хайх</h1><p>Зар, сургууль эсвэл бусад хэсгээс хайгаарай.</p></div><label for="solioGlobalSearch">Юу хайж байна?</label><input id="solioGlobalSearch" type="search" autocomplete="off" placeholder="Жишээ: iPad, сурах бичиг, МУИС" oninput="scheduleSolioGlobalSearch()"><button type="button" class="easyTextButton" id="clearGlobalSearch" onclick="clearSolioSearch()" hidden>Хайлтыг арилгах ×</button><div class="easySearchRoutes" aria-label="Бусад хэсгээс хайх"><button type="button" onclick="SolioUX.searchElsewhere('wanted')">Хайж буй зүйл</button><button type="button" onclick="SolioUX.searchElsewhere('event')">Эвент</button><button type="button" onclick="SolioUX.searchElsewhere('club')">Клуб</button><button type="button" onclick="SolioUX.searchElsewhere('community')">Нийтлэл</button></div><p id="globalSearchStatus" role="status" class="easyHint"></p><div class="solioSearchSectionTitle">Сургуулиуд</div><div id="solioSearchSchools" class="solioSearchSchools"></div><button type="button" class="solioAllSchoolsLink" onclick="goMobileSchools()">Бүх сургуулийг үзэх →</button><div class="solioSearchSectionTitle">Зарууд</div><div id="solioSearchListings" class="solioSearchListings"></div><button type="button" class="solioSearchMore" id="solioSearchMore" onclick="loadListings(false)" hidden>Өөр заруудыг ачаалах ↓</button></section><section class="schoolHub" id="schoolHub" aria-label="Сургуулиуд"><div class="schoolHubHead"><div><h2>Сургуулиуд</h2></div><button type="button" class="schoolHubAll" onclick="goDesktopListings()">Бүх зар →</button></div><label class="schoolHubSearchLabel" for="schoolHubSearch">Сургуулиа хайх</label><input id="schoolHubSearch" class="schoolHubSearch" type="search" placeholder="Сургуулийн нэр бичих..." autocomplete="off" oninput="renderSchoolHub()"><div class="schoolHubGrid" id="schoolHubGrid"></div><div class="schoolHubCurrent" id="schoolHubCurrent" hidden><span id="schoolHubCurrentName"></span><button type="button" onclick="openSchoolMarket('Бүх сургууль')">✕ Цэвэрлэх</button></div></section><section class="socialHub" id="socialHub"><div class="socialHead solioWantedHeading"><button type="button" class="solioCommunityBack" onclick="goDesktopListings()">← Зарууд</button><h2>Хайж байна</h2></div><div class="socialPanel" id="wantedPanel"><div class="socialBar"><div><p>Хэрэгтэй зүйлээ бичээд оюутнуудаас асуугаарай.</p></div><button onclick="toggleSocialForm('wanted')">+ Хүсэлт нэмэх</button></div><form id="wantedForm" class="socialForm" hidden onsubmit="submitWanted(event)"><label>Сургууль<select id="wantedSchool" required></select></label><label>Юу хайж байна?<input id="wantedTitle" maxlength="120" minlength="3" required placeholder="Жишээ: Инженерийн тооны машин"></label><label>Төсөв (₮)<input id="wantedBudget" type="number" min="0" placeholder="Жишээ: 80000"></label><label>Тайлбар<textarea id="wantedDetails" maxlength="800" rows="3" placeholder="Загвар, нөхцөл, бусад мэдээлэл"></textarea></label><label>Холбоо барих (утас эсвэл Instagram)<input id="wantedContact" maxlength="120" placeholder="Жишээ: @username"></label><p class="easyHint">Төсөв, тайлбар, холбоо барих мэдээлэл заавал биш. Холбоо барих мэдээлэл нийтэд харагдана.</p><button type="submit">Хүсэлт нийтлэх</button><button type="button" onclick="openSavedSearchForm(document.getElementById('wantedTitle').value,document.getElementById('wantedSchool').value)">Олдвол мэдэгд</button><button type="button" onclick="toggleSocialForm('wanted')">Хаах</button><span class="socialStatus" id="wantedStatus"></span></form><div class="wantedSearchBar"><input id="wantedQueryFilter" type="search" placeholder="Хайж буй зүйл хайх..." aria-label="Хайж буй зүйл хайх" autocomplete="off" oninput="filterWantedRequests()"><select id="wantedSchoolFilter" aria-label="Хайж буй зүйлийн сургууль" onchange="filterWantedRequests()"><option value="">Бүх сургууль</option></select></div><button type="button" class="savedSearchWanted" onclick="openSavedSearchForm(document.getElementById('wantedQueryFilter').value,document.getElementById('wantedSchoolFilter').value || profileSchool)">Олдвол мэдэгд</button><div class="socialItems" id="wantedItems"><p>Хүсэлтүүдийг ачаалж байна...</p></div><p id="wantedSearchEmpty" hidden>Тохирох Хайж буй зүйл олдсонгүй.</p></div><div class="socialPanel" id="communityPanel">
+<section id="solioSearchPage" class="solioSearchPage" hidden aria-label="Solio хайлт"><div class="solioSearchHead"><h1>Хайх</h1><p>Зар, сургууль эсвэл бусад хэсгээс хайгаарай.</p></div><label for="solioGlobalSearch">Юу хайж байна?</label><input id="solioGlobalSearch" type="search" maxlength="120" enterkeyhint="search" autocomplete="off" placeholder="Жишээ: iPad, сурах бичиг, МУИС" oninput="scheduleSolioGlobalSearch()"><button type="button" class="easyTextButton" id="clearGlobalSearch" onclick="clearSolioSearch()" hidden>Хайлтыг арилгах ×</button><div class="easySearchRoutes" aria-label="Бусад хэсгээс хайх"><button type="button" onclick="SolioUX.searchElsewhere('wanted')">Хайж буй зүйл</button><button type="button" onclick="SolioUX.searchElsewhere('event')">Эвент</button><button type="button" onclick="SolioUX.searchElsewhere('club')">Клуб</button><button type="button" onclick="SolioUX.searchElsewhere('community')">Нийтлэл</button></div><p id="globalSearchStatus" role="status" class="easyHint"></p><div class="solioSearchSectionTitle">Сургуулиуд</div><div id="solioSearchSchools" class="solioSearchSchools"></div><button type="button" class="solioAllSchoolsLink" onclick="goMobileSchools()">Бүх сургуулийг үзэх →</button><div class="solioSearchSectionTitle">Зарууд</div><div id="solioSearchListings" class="solioSearchListings"></div><button type="button" class="solioSearchMore" id="solioSearchMore" onclick="loadListings(false)" hidden>Өөр заруудыг ачаалах ↓</button></section><section class="schoolHub" id="schoolHub" aria-label="Сургуулиуд"><div class="schoolHubHead"><div><h2>Сургуулиуд</h2></div><button type="button" class="schoolHubAll" onclick="goDesktopListings()">Бүх зар →</button></div><label class="schoolHubSearchLabel" for="schoolHubSearch">Сургуулиа хайх</label><input id="schoolHubSearch" class="schoolHubSearch" type="search" placeholder="Сургуулийн нэр бичих..." autocomplete="off" oninput="renderSchoolHub()"><div class="schoolHubGrid" id="schoolHubGrid"></div><div class="schoolHubCurrent" id="schoolHubCurrent" hidden><span id="schoolHubCurrentName"></span><button type="button" onclick="openSchoolMarket('Бүх сургууль')">✕ Цэвэрлэх</button></div></section><section class="socialHub" id="socialHub"><div class="socialHead solioWantedHeading"><button type="button" class="solioCommunityBack" onclick="goDesktopListings()">← Зарууд</button><h2>Хайж байна</h2></div><div class="socialPanel" id="wantedPanel"><div class="socialBar"><div><p>Хэрэгтэй зүйлээ бичээд оюутнуудаас асуугаарай.</p></div><button onclick="toggleSocialForm('wanted')">+ Хүсэлт нэмэх</button></div><form id="wantedForm" class="socialForm" hidden onsubmit="submitWanted(event)"><label>Сургууль<select id="wantedSchool" required></select></label><label>Юу хайж байна?<input id="wantedTitle" maxlength="120" minlength="3" required placeholder="Жишээ: Инженерийн тооны машин"></label><label>Төсөв (₮)<input id="wantedBudget" type="number" min="0" placeholder="Жишээ: 80000"></label><label>Тайлбар<textarea id="wantedDetails" maxlength="800" rows="3" placeholder="Загвар, нөхцөл, бусад мэдээлэл"></textarea></label><label>Холбоо барих (утас эсвэл Instagram)<input id="wantedContact" maxlength="120" placeholder="Жишээ: @username"></label><p class="easyHint">Төсөв, тайлбар, холбоо барих мэдээлэл заавал биш. Холбоо барих мэдээлэл нийтэд харагдана.</p><button type="submit">Хүсэлт нийтлэх</button><button type="button" onclick="openSavedSearchForm(document.getElementById('wantedTitle').value,document.getElementById('wantedSchool').value)">Олдвол мэдэгд</button><button type="button" onclick="toggleSocialForm('wanted')">Хаах</button><span class="socialStatus" id="wantedStatus"></span></form><div class="wantedSearchBar"><input id="wantedQueryFilter" type="search" placeholder="Хайж буй зүйл хайх..." aria-label="Хайж буй зүйл хайх" autocomplete="off" oninput="filterWantedRequests()"><select id="wantedSchoolFilter" aria-label="Хайж буй зүйлийн сургууль" onchange="filterWantedRequests()"><option value="">Бүх сургууль</option></select></div><button type="button" class="savedSearchWanted" onclick="openSavedSearchForm(document.getElementById('wantedQueryFilter').value,document.getElementById('wantedSchoolFilter').value || profileSchool)">Олдвол мэдэгд</button><div class="socialItems" id="wantedItems"><p>Хүсэлтүүдийг ачаалж байна...</p></div><p id="wantedSearchEmpty" hidden>Тохирох Хайж буй зүйл олдсонгүй.</p></div><div class="socialPanel" id="communityPanel">
   <header class="campusDiscussionHead">
     <div>
       <h1>Кампус</h1>
@@ -123,19 +123,19 @@
   </div>
   <div id="marketListings">
   <form class="boardFind" role="search" onsubmit="event.preventDefault();scheduleSolioMarketRender(0);document.getElementById('search').blur()">
-    <label class="boardSearch"><svg class="boardIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#board-search"></use></svg><input id="search" type="search" aria-label="Зар хайх" placeholder="Зар хайх…" autocomplete="off" enterkeyhint="search" oninput="scheduleSolioMarketRender()"></label>
+    <label class="boardSearch"><svg class="boardIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#board-search"></use></svg><input id="search" type="search" maxlength="120" aria-label="Зар хайх" placeholder="Зар хайх…" autocomplete="off" enterkeyhint="search" oninput="scheduleSolioMarketRender()"></label>
     <button type="submit" class="boardSearchSubmit">Хайх</button>
   </form>
   <nav class="marketDestinations" aria-label="Зарын төрлүүд"><a href="#market" onclick="goDesktopListings();return false" aria-current="page">Зар үзэх</a><a href="#wanted" onclick="openSolioWanted();return false">Хайж байна</a></nav>
   <a id="bookDayLink" href="/#must-book-day" hidden>ШУТИС · Хуучин номын өдөр · 12/11</a>
   <div id="bookDayPanel" hidden><h2>ШУТИС · Хуучин номын өдөр</h2><p>12-р сарын 11-нд анхны номын зараа нийтэлбэл 24 цаг үнэгүй VIP эрхтэй.</p><button type="button" onclick="shareBookDay()">Холбоос хуваалцах</button></div>
   <div class="marketFilters">
-    <label><span class="boardSrOnly">Ангилал</span><select id="marketCategory" onchange="category=this.value;loadListings()"><option value="Бүх ангилал">Бүх ангилал</option></select></label>
+    <label><span class="boardSrOnly">Ангилал</span><select id="marketCategory" onchange="category=this.value;refreshMarketFilters()"><option value="Бүх ангилал">Бүх ангилал</option></select></label>
     <details class="boardFilter">
       <summary><svg class="boardIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#board-filter"></use></svg>Шүүлтүүр</summary>
       <div class="boardFilterPanel">
-        <label>Эрэмбэ<select id="sort" onchange="render()"><option value="new">Шинэ эхэнд</option><option value="low">Хямд нь эхэнд</option><option value="high">Үнэтэй нь эхэнд</option></select></label>
-        <label>Зарын төлөв<select id="solioListingFilter" onchange="loadListings()"><option value="all">Бүх зар</option><option value="free">Үнэгүй өгөх</option><option value="available">Зарагдаж байгаа</option></select></label>
+        <label>Эрэмбэ<select id="sort" onchange="refreshMarketFilters()"><option value="new">Шинэ эхэнд</option><option value="low">Хямд нь эхэнд</option><option value="high">Үнэтэй нь эхэнд</option></select></label>
+        <label>Зарын төлөв<select id="solioListingFilter" onchange="refreshMarketFilters()"><option value="all">Бүх зар</option><option value="free">Үнэгүй өгөх</option><option value="available">Зарагдаж байгаа</option></select></label>
         <button type="button" id="myListings" aria-pressed="false" onclick="toggleMyListings()">Зөвхөн миний зар</button>
       </div>
     </details>
@@ -446,7 +446,12 @@ document.querySelector('.schoolPageTabs').addEventListener('click',event=>{
 let solioMarketRenderTimer=null;
 function scheduleSolioMarketRender(delay=220){
   clearTimeout(solioMarketRenderTimer);
-  solioMarketRenderTimer=setTimeout(()=>{solioMarketRenderTimer=null;if(!document.getElementById('marketListings').hidden&&document.getElementById('market').getClientRects().length)loadListings()},delay);
+  solioMarketRenderTimer=setTimeout(()=>{solioMarketRenderTimer=null;if(!document.getElementById('marketListings').hidden&&document.getElementById('market').getClientRects().length)refreshMarketFilters()},delay);
+}
+function refreshMarketFilters(){
+  clearTimeout(solioMarketRenderTimer);
+  if(savedOnly&&!feedError){render();return}
+  ensureSolioListings();
 }
 function solioCardPrice(price){
   const number=Number(price);
@@ -496,7 +501,8 @@ function render(){
   results.textContent=pending||feedError?'':visible.length+' зар';
   const filtered=Boolean(q||filter!=='all'||category!=='Бүх ангилал'||school!=='Бүх сургууль');
   const feedTitle=document.getElementById('boardFeedTitle');
-  if(savedOnly)feedTitle.textContent='Хадгалсан зар';
+  if(savedOnly&&onlyMine)feedTitle.textContent='Хадгалсан зар · Зөвхөн минийх';
+  else if(savedOnly)feedTitle.textContent='Хадгалсан зар';
   else if(onlyMine)feedTitle.textContent='Миний зар';
   else if(q)feedTitle.textContent='Хайлтын дүн';
   else if(category!=='Бүх ангилал')feedTitle.textContent=category;
@@ -538,7 +544,7 @@ function render(){
       +(vipRequest?'<small class="vipRequestStatus">'+escapeHTML({pending:'VIP хүсэлт хянагдаж байна',active:'VIP идэвхтэй',rejected:'VIP хүсэлт татгалзсан'}[vipRequest]||vipRequest)+'</small>':'')
       +(mine?'<div class="solioCardManage"><button type="button" data-edit="'+escapeHTML(x.id)+'">Засах</button><button type="button" data-delete="'+escapeHTML(x.id)+'">Устгах</button></div>':'')
       +'</div></article>';
-  }).join('')||(pending?'<div class="solioLoadingListings" role="status">Заруудыг ачаалж байна…</div>':'<div class="boardEmpty">'+(savedOnly?'Хадгалсан зар алга. Таалагдсан зарынхаа зүрхэн дээр дараарай.':onlyMine?'Энд чиний нийтэлсэн зарууд харагдана.':q?(moreListings?'Энэ хуудсанд тохирох зар алга. Дараагийн заруудыг үзээрэй.':'Тохирох зар олдсонгүй.'):(school!==SolioSchools.ALL_SCHOOLS&&!moreListings?'Энэ сургуульд одоогоор зар алга.':filtered?'Тохирох зар олдсонгүй.':'Одоогоор зар алга.'))+
+  }).join('')||(pending?'<div class="solioLoadingListings" role="status">Заруудыг ачаалж байна…</div>':'<div class="boardEmpty">'+(savedOnly&&(filtered||onlyMine)?'Шүүлтүүрт тохирох хадгалсан зар алга.':savedOnly?'Хадгалсан зар алга. Таалагдсан зарынхаа зүрхэн дээр дараарай.':onlyMine&&filtered?'Шүүлтүүрт тохирох өөрийн зар алга.':onlyMine?'Энд чиний нийтэлсэн зарууд харагдана.':q?(moreListings?'Энэ хуудсанд тохирох зар алга. Дараагийн заруудыг үзээрэй.':'Тохирох зар олдсонгүй.'):(school!==SolioSchools.ALL_SCHOOLS&&!moreListings?'Энэ сургуульд одоогоор зар алга.':filtered?'Тохирох зар олдсонгүй.':'Одоогоор зар алга.'))+
     (q.length>=3&&!moreListings&&!savedOnly&&!onlyMine?'<button type="button" class="emptyAlertButton" onclick="saveCurrentListingSearch()">Олдвол мэдэгд</button>':'')+'</div>');
   observeSolioImages(cards);
   if(document.body.classList.contains('solioSearchMode'))observeSolioImages(document.getElementById('solioSearchListings'));
@@ -737,17 +743,43 @@ function listingFeedQuery(){
   const q=document.getElementById('search').value.trim().slice(0,120);
   if(q)params.set('q',q);
   if(category!=='Бүх ангилал')params.set('category',category);
-  if(document.getElementById('solioListingFilter').value==='free')params.set('filter','free');
+  const filter=document.getElementById('solioListingFilter').value;
+  if(filter==='free'||filter==='available')params.set('filter',filter);
+  const sort=document.getElementById('sort').value;
+  if(sort==='low'||sort==='high')params.set('sort',sort);
  }
  return params;
 }
+// Personal scopes stay out of the public proxy URL and its shared cache.
+function listingRequest(){
+ const params=listingFeedQuery();
+ const market=!document.body.classList.contains('solioSearchMode');
+ const saved=market&&savedOnly;
+ const owner=market&&onlyMine?session?.user?.id:null;
+ const key=JSON.stringify([params.toString(),saved?[...favorites]:null,owner]);
+ return {params,key,saved,owner};
+}
 function ensureSolioListings(){
- const key=listingFeedQuery().toString();
- if((loadingListings&&requestedFeedKey===key)||(!feedError&&activeFeedKey===key&&listingPage))return;
+ const {key}=listingRequest();
+ if(loadingListings&&requestedFeedKey===key)return;
+ if(!loadingListings&&!feedError&&activeFeedKey===key&&listingPage)return;
  loadListings();
 }
+async function readSavedListings(sequence){
+ const ids=[...favorites].filter(id=>/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(id));
+ const rows=[];
+ for(let start=0;start<ids.length;start+=50){
+  if(sequence!==feedSequence)break;
+  const batch=ids.slice(start,start+50);
+  const result=await appwriteDatabases.listDocuments(APPWRITE_CONFIG.databaseId,'listings',[
+   Appwrite.Query.equal('$id',batch),Appwrite.Query.limit(batch.length)
+  ]);
+  rows.push(...result.documents);
+ }
+ return rows;
+}
 async function loadListings(reset=true){
- const params=listingFeedQuery(),key=params.toString();
+ const {params,key,saved,owner}=listingRequest();
  if(!reset&&(loadingListings||!moreListings||key!==activeFeedKey))return;
  const sequence=++feedSequence;
  requestedFeedKey=key;
@@ -760,38 +792,57 @@ async function loadListings(reset=true){
  }
  const pageSize=24,offset=listingPage*pageSize;
  const marketMore=document.getElementById('loadMoreListings'),searchMore=document.getElementById('solioSearchMore');
- for(const button of [marketMore,searchMore])button.disabled=true;
+ for(const button of [marketMore,searchMore]){
+  button.disabled=true;
+  if(reset)button.hidden=true;
+ }
  render();
+ if(document.body.classList.contains('solioSearchMode'))renderSolioGlobalSearch();
  try{
-  let data,vip=[];
-  try{
-   const url=new URLSearchParams(params);
-   url.set('limit',pageSize);
-   url.set('offset',offset);
-   const response=await fetch('/api/public/listings?'+url,{credentials:'omit',cache:'no-store'});
-   if(!response.ok)throw Error('Public listings HTTP '+response.status);
-   const payload=await response.json();
-   if(!Array.isArray(payload.documents))throw Error('Invalid listings response');
-   data=payload.documents;
-   vip=payload.vip_documents||[];
-  }catch(error){
-   // Keep the SDK fallback for local/Capacitor and older public proxies.
-   const queries=[Appwrite.Query.orderDesc('created_at'),Appwrite.Query.limit(pageSize),Appwrite.Query.offset(offset)];
+  let data,total,vip=[];
+  if(saved)data=await readSavedListings(sequence);
+  else if(!owner){
+   try{
+    const url=new URLSearchParams(params);
+    url.set('limit',pageSize);
+    url.set('offset',offset);
+    const response=await fetch('/api/public/listings?'+url,{credentials:'omit',cache:'no-store'});
+    if(!response.ok)throw Error('Public listings HTTP '+response.status);
+    const payload=await response.json();
+    if(!Array.isArray(payload.documents))throw Error('Invalid listings response');
+    data=payload.documents;
+    total=payload.total;
+    vip=payload.vip_documents||[];
+   }catch(error){
+    // Use the SDK for local/Capacitor clients and unavailable proxies.
+    if(sequence!==feedSequence)return;
+   }
+  }
+  if(!data){
+   const queries=[Appwrite.Query.limit(pageSize),Appwrite.Query.offset(offset)];
+   if(owner)queries.push(Appwrite.Query.equal('user_id',owner));
+   if(params.get('sort')==='low')queries.push(Appwrite.Query.orderAsc('price'));
+   if(params.get('sort')==='high')queries.push(Appwrite.Query.orderDesc('price'));
+   queries.push(Appwrite.Query.orderDesc('created_at'));
    if(params.has('book_day'))queries.push(Appwrite.Query.greaterThanEqual('$createdAt',new Date(bookDayStart).toISOString()),Appwrite.Query.lessThan('$createdAt',new Date(bookDayEnd).toISOString()));
    if(params.has('school'))queries.push(Appwrite.Query.equal('school',SolioSchools.schoolValues(params.get('school'))));
    if(params.has('category'))queries.push(Appwrite.Query.equal('category',params.get('category')));
-   if(params.has('filter'))queries.push(Appwrite.Query.equal('price',0));
+   if(params.get('filter')==='free')queries.push(Appwrite.Query.equal('price',0));
+   if(params.get('filter')==='available')queries.push(Appwrite.Query.or([
+    Appwrite.Query.equal('status','available'),Appwrite.Query.isNull('status')
+   ]));
    for(const term of SolioSchools.searchTerms(params.get('q'))){
     queries.push(Appwrite.Query.or(['title','description','school','category'].map(attribute=>Appwrite.Query.contains(attribute,term))));
    }
    const result=await appwriteDatabases.listDocuments(APPWRITE_CONFIG.databaseId,'listings',queries);
    data=result.documents;
+   total=result.total;
   }
   if(sequence!==feedSequence)return;
   const rows=new Map([...listings,...vip.map(normalizeAppwriteDocument),...data.map(normalizeAppwriteDocument)].map(item=>[item.id,item]));
   listings=[...rows.values()];
   for(const item of listings)extraListings.delete(item.id);
-  moreListings=data.length===pageSize&&offset<10000;
+  moreListings=!saved&&data.length===pageSize&&offset+pageSize<=10000&&(!total||offset+data.length<total);
   listingPage++;
  }catch(error){
   if(sequence!==feedSequence)return;
@@ -1098,8 +1149,8 @@ async function saveListing(id){
   }
 }
 async function deleteListing(id){if(!confirm("Энэ зарыг устгах уу?"))return;const {error}=await db.from("listings").delete().eq("id",id).eq("user_id",session.user.id);if(error)toast(error.message);else{toast("Зар устгагдлаа");extraListings.delete(id);await loadListings()}}
-function toggleMyListings(){if(!session){requireSolioAccount(toggleMyListings,'Миний зарууд');return}onlyMine=!onlyMine;render()}
-function resetMarketFilters(update=true){if(update&&isBookDay()){openSolioMarket(false,'ШУТИС');return}category='Бүх ангилал';onlyMine=false;document.getElementById('search').value='';document.getElementById('sort').value='new';document.getElementById('solioListingFilter').value='all';savedOnly=false;if(update)loadListings()}
+function toggleMyListings(){if(!session){requireSolioAccount(toggleMyListings,'Миний зарууд');return}onlyMine=!onlyMine;refreshMarketFilters()}
+function resetMarketFilters(update=true){if(update&&isBookDay()){openSolioMarket(false,'ШУТИС');return}category='Бүх ангилал';onlyMine=false;document.getElementById('search').value='';document.getElementById('sort').value='new';document.getElementById('solioListingFilter').value='all';savedOnly=false;if(update){clearTimeout(solioMarketRenderTimer);loadListings()}}
 function toggleFav(){showSavedListings()}
 function updateBottomTabs(active){
  const mobile=active;
@@ -1141,6 +1192,7 @@ function leaveMobileSchools(){document.body.classList.remove("solioSchoolsPage")
 function restoreSolioPage(){
  clearTimeout(solioMarketRenderTimer);
  clearTimeout(solioSearchRenderTimer);
+ solioSearchRenderTimer=null;
  const hash=location.hash;
  leaveSolioCommunity();
  leaveSolioSearch();
@@ -1204,9 +1256,23 @@ function leaveSolioSearch(){document.body.classList.remove("solioSearchMode");co
 let solioSearchRenderTimer=null;
 function scheduleSolioGlobalSearch(){
   clearTimeout(solioSearchRenderTimer);
-  solioSearchRenderTimer=setTimeout(()=>{solioSearchRenderTimer=null;if(document.body.classList.contains('solioSearchMode'))loadListings()},220);
+  solioSearchRenderTimer=setTimeout(()=>{
+    solioSearchRenderTimer=null;
+    if(!document.body.classList.contains('solioSearchMode'))return;
+    ensureSolioListings();
+    if(!loadingListings)renderSolioGlobalSearch();
+  },220);
+  renderSolioGlobalSearch();
 }
-function clearSolioSearch(){document.getElementById('solioGlobalSearch').value='';loadListings();document.getElementById('solioGlobalSearch').focus()}
+function clearSolioSearch(){
+  clearTimeout(solioSearchRenderTimer);
+  solioSearchRenderTimer=null;
+  const input=document.getElementById('solioGlobalSearch');
+  input.value='';
+  ensureSolioListings();
+  renderSolioGlobalSearch();
+  input.focus();
+}
 function renderSolioGlobalSearch(){
   const input=document.getElementById('solioGlobalSearch');
   if(!input)return;
@@ -1215,17 +1281,25 @@ function renderSolioGlobalSearch(){
   const matchingSchools=SolioSchools.matchSchoolNames(q).slice(0,q?20:6);
   const schoolsRoot=document.getElementById('solioSearchSchools');
   schoolsRoot.innerHTML=matchingSchools.map(n=>'<button type="button" data-school-search="'+escapeHTML(n)+'">'+solioCampusMark(n)+'<span>'+escapeHTML(n)+'</span></button>').join('')||'<p>Тохирох сургууль алга.</p>';
+  const listRoot=document.getElementById('solioSearchListings');
+  const status=document.getElementById('globalSearchStatus');
+  const more=document.getElementById('solioSearchMore');
+  const waiting=solioSearchRenderTimer!==null||(loadingListings&&!listingPage);
+  more.hidden=waiting||feedError||!moreListings;
+  listRoot.setAttribute('aria-busy',String(waiting||loadingListings));
+  if(waiting||feedError){
+    status.textContent=waiting?'Заруудыг ачаалж байна…':'Заруудыг ачаалж чадсангүй.';
+    listRoot.innerHTML=waiting?'':'<button type="button" onclick="loadListings()">Дахин оролдох</button>';
+    return;
+  }
   const terms=SolioSchools.searchTerms(q);
   const matches=listings.filter(x=>{const text=SolioSchools.searchableListing(x);return terms.every(term=>text.includes(term))});
-  const listRoot=document.getElementById('solioSearchListings');
   listRoot.innerHTML=matches.map(x=>'<button type="button" data-listing-search="'+escapeHTML(x.id)+'" aria-label="'+escapeHTML(x.title||'Нэргүй зар')+' дэлгэрэнгүй">'
     +'<span class="solioSearchResultImage">'+boardIcon('image')+solioCoverImage(x,'boardSearchPhoto')+'</span>'
     +'<span class="solioSearchResultCopy"><strong>'+escapeHTML(x.title||'Нэргүй зар')+'</strong><small>'+escapeHTML(x.school||'Сургууль тодорхойгүй')+'</small><b>'+escapeHTML(solioCardPrice(x.price))+'</b></span>'
-    +'<span class="solioSearchResultArrow" aria-hidden="true">↗</span></button>').join('')||'<p>Одоогоор тохирох зар олдсонгүй. Илүү олон зар ачаалж үзээрэй.</p>';
-  document.getElementById('globalSearchStatus').textContent=loadingListings?'Заруудыг ачаалж байна…':matches.length+' тохирох зар'+(moreListings?' · Ачаалсан '+listings.length+' зараас. Цааш ачаалж үргэлжлүүлээрэй.':'');
+    +'<span class="solioSearchResultArrow" aria-hidden="true">↗</span></button>').join('')||(moreListings?'<p>Дараагийн заруудыг үзээрэй.</p>':q?'<p>Тохирох зар олдсонгүй. Өөр үгээр хайж үзээрэй.</p>':'<p>Одоогоор зар алга.</p>');
+  status.textContent=loadingListings?'Дараагийн заруудыг ачаалж байна…':matches.length+' тохирох зар'+(moreListings?' · Цааш үзэх боломжтой':'');
   observeSolioImages(listRoot);
-  const more=document.getElementById('solioSearchMore');
-  if(more)more.hidden=!moreListings;
 }
 const solioSearchResultsRoot=document.getElementById('solioSearchListings');
 if(solioSearchResultsRoot)solioSearchResultsRoot.addEventListener('click',event=>{
@@ -1251,7 +1325,7 @@ function closeAdminPanel(){const p=document.getElementById("adminPanel");if(p)p.
 function openAdminPanel(){if(!isCampusAdmin()){toast("Админ эрх шаардлагатай");return}window.SolioAdmin?.open()}
 
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-appwriteAuth.onAuthStateChange((_event,s)=>{if(session?.user?.id!==s?.user?.id){profileSchool='';marketSchoolOverride=null;extraListings.clear()}session=s;setStudentHomeSession(s);pendingProfileSchool=loadProfileSchool(s?.user?.id);pendingProfileSchool.then(()=>{if(document.body.classList.contains('solioCommunityPage'))renderCommunityFeed()});try{updateNav();syncAdminNav();render();if(document.body.classList.contains('solioCommunityPage'))renderCommunityFeed();startSearchAlerts()}catch(err){console.error('Solio auth UI:',err)}});
+appwriteAuth.onAuthStateChange((_event,s)=>{if(session?.user?.id!==s?.user?.id){profileSchool='';marketSchoolOverride=null;extraListings.clear();onlyMine=false}session=s;setStudentHomeSession(s);pendingProfileSchool=loadProfileSchool(s?.user?.id);pendingProfileSchool.then(()=>{if(document.body.classList.contains('solioCommunityPage'))renderCommunityFeed()});try{updateNav();syncAdminNav();render();if(document.body.classList.contains('solioCommunityPage'))renderCommunityFeed();startSearchAlerts()}catch(err){console.error('Solio auth UI:',err)}});
 setupSocial();
 setupStudentHome();
 let authChanged=false;
